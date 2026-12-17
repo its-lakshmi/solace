@@ -1,7 +1,9 @@
 
 document.addEventListener("DOMContentLoaded", function() {
 
+    // ==============================
     // REGISTRATION
+    // ==============================
 
     const registerForm = document.getElementById("registerForm");
 
@@ -11,24 +13,24 @@ document.addEventListener("DOMContentLoaded", function() {
 
             event.preventDefault();
 
-            let name = document.getElementById("regName").value.trim();
-            let email = document.getElementById("regEmail").value.trim().toLowerCase();
-            let password = document.getElementById("regPassword").value;
-            let confirmPassword = document.getElementById("confirmPassword").value;
-
-            if (password !== confirmPassword) {
-                alert("Passwords do not match!");
-                return;
-            }
+            const name = document.getElementById("regName").value.trim();
+            const email = document.getElementById("regEmail").value.trim().toLowerCase();
+            const password = document.getElementById("regPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
 
             if (password.length < 6) {
                 alert("Password must contain at least 6 characters.");
                 return;
             }
 
+            if (password !== confirmPassword) {
+                alert("Passwords do not match!");
+                return;
+            }
+
             let users = JSON.parse(localStorage.getItem("solaceUsers")) || [];
 
-            let existingUser = users.find(function(user) {
+            const existingUser = users.find(function(user) {
                 return user.email === email;
             });
 
@@ -37,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 return;
             }
 
-            let newUser = {
+            const newUser = {
                 name: name,
                 email: email,
                 password: password
@@ -56,7 +58,9 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
+    // ==============================
     // LOGIN
+    // ==============================
 
     const loginForm = document.getElementById("loginForm");
 
@@ -66,12 +70,12 @@ document.addEventListener("DOMContentLoaded", function() {
 
             event.preventDefault();
 
-            let email = document.getElementById("loginEmail").value.trim().toLowerCase();
-            let password = document.getElementById("loginPassword").value;
+            const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+            const password = document.getElementById("loginPassword").value;
 
-            let users = JSON.parse(localStorage.getItem("solaceUsers")) || [];
+            const users = JSON.parse(localStorage.getItem("solaceUsers")) || [];
 
-            let validUser = users.find(function(user) {
+            const validUser = users.find(function(user) {
                 return user.email === email && user.password === password;
             });
 
@@ -83,7 +87,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 alert("Login successful! Welcome to SOLACE.");
 
-                window.location.href = "index.html";
+                window.location.href = "dashboard.html";
 
             } else {
 
@@ -96,7 +100,9 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
-    // HOMEPAGE LOGIN STATUS
+    // ==============================
+    // LOGIN STATUS
+    // ==============================
 
     const logoutBtn = document.getElementById("logoutBtn");
     const loginLink = document.getElementById("loginLink");
@@ -104,11 +110,11 @@ document.addEventListener("DOMContentLoaded", function() {
     const welcomeUser = document.getElementById("welcomeUser");
     const heroBtn = document.getElementById("heroBtn");
 
-    let isLoggedIn = sessionStorage.getItem("solaceLoggedIn") === "true";
+    const isLoggedIn = sessionStorage.getItem("solaceLoggedIn") === "true";
 
     if (isLoggedIn) {
 
-        let userName = sessionStorage.getItem("solaceUserName");
+        const userName = sessionStorage.getItem("solaceUserName");
 
         if (loginLink) {
             loginLink.style.display = "none";
@@ -133,7 +139,36 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
 
+    // ==============================
+    // DASHBOARD LOGIN CHECK
+    // ==============================
+
+    if (window.location.pathname.endsWith("dashboard.html")) {
+
+        if (!isLoggedIn) {
+
+            alert("Please login to access your dashboard.");
+
+            window.location.href = "login.html";
+
+        } else {
+
+            const userName = sessionStorage.getItem("solaceUserName");
+
+            const dashboardName = document.getElementById("dashboardName");
+
+            if (dashboardName) {
+                dashboardName.textContent = userName;
+            }
+
+        }
+
+    }
+
+
+    // ==============================
     // LOGOUT
+    // ==============================
 
     if (logoutBtn) {
 
@@ -146,6 +181,79 @@ document.addEventListener("DOMContentLoaded", function() {
             alert("You have been logged out successfully.");
 
             window.location.href = "index.html";
+
+        });
+
+    }
+
+
+    // ==============================
+    // MOOD TRACKER
+    // ==============================
+
+    const moodOptions = document.querySelectorAll(".mood-option");
+    const moodMessage = document.getElementById("moodMessage");
+
+    if (moodOptions.length > 0) {
+
+        const userEmail = sessionStorage.getItem("solaceUserEmail");
+        const today = new Date().toLocaleDateString("en-CA");
+
+        const moodKey = "solaceMood_" + userEmail + "_" + today;
+
+        const messages = {
+
+            Happy: "That's wonderful! Keep spreading your happiness. 💛",
+
+            Calm: "Enjoy this peaceful moment. You deserve it. 🌿",
+
+            Okay: "It's okay to simply be okay. Take things slowly. 💜",
+
+            Sad: "It's okay to feel sad. Be gentle with yourself. 💗",
+
+            Anxious: "Take a deep breath. You are not alone. 🌸"
+
+        };
+
+
+        // Restore saved mood
+
+        const savedMood = localStorage.getItem(moodKey);
+
+        if (savedMood && messages[savedMood]) {
+
+            moodOptions.forEach(function(button) {
+
+                if (button.dataset.mood === savedMood) {
+                    button.classList.add("selected");
+                }
+
+            });
+
+            moodMessage.textContent = messages[savedMood];
+
+        }
+
+
+        // Select mood
+
+        moodOptions.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const selectedMood = button.dataset.mood;
+
+                moodOptions.forEach(function(option) {
+                    option.classList.remove("selected");
+                });
+
+                button.classList.add("selected");
+
+                localStorage.setItem(moodKey, selectedMood);
+
+                moodMessage.textContent = messages[selectedMood];
+
+            });
 
         });
 

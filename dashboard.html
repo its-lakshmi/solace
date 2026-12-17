@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SOLACE | Your Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <div class="logo">SOLACE</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#mood">Mood Tracker</a>
+            <a href="#explore">Explore</a>
+            <a href="#calm">Calm Moment</a>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+
+    </nav>
+
+
+    <!-- WELCOME SECTION -->
+    <section class="dashboard-welcome">
+
+        <div>
+            <p class="dashboard-subtitle">YOUR PERSONAL SPACE</p>
+
+            <h1>Hello, <span id="dashboardName">Friend</span>!</h1>
+
+            <p>Take a deep breath. You're in a safe space.</p>
+
+            <p class="hero-quote">
+                You matter. Always.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD CONTENT -->
+    <main class="dashboard-container">
+
+
+        <!-- MOOD TRACKER -->
+        <section id="mood">
+
+            <div class="dashboard-heading">
+                <h2 class="dashboard-section-title">
+                    Your Mood Tracker
+                </h2>
+
+                <p>
+                    Take a moment to check in with yourself.
+                </p>
+            </div>
+
+            <div class="dashboard-card mood-card">
+
+                <h3>How are you feeling today?</h3>
+
+                <p>
+                    It's okay to feel whatever you're feeling.
+                    Choose the mood that best describes your day.
+                </p>
+
+                <div class="mood-options">
+
+                    <button class="mood-option" data-mood="Happy">
+                        😊
+                        <span>Happy</span>
+                    </button>
+
+                    <button class="mood-option" data-mood="Calm">
+                        😌
+                        <span>Calm</span>
+                    </button>
+
+                    <button class="mood-option" data-mood="Okay">
+                        🙂
+                        <span>Okay</span>
+                    </button>
+
+                    <button class="mood-option" data-mood="Sad">
+                        😔
+                        <span>Sad</span>
+                    </button>
+
+                    <button class="mood-option" data-mood="Anxious">
+                        😟
+                        <span>Anxious</span>
+                    </button>
+
+                </div>
+
+                <p id="moodMessage">
+                    Your feelings matter. Take your time. 💙
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- EXPLORE YOUR SPACE -->
+        <section id="explore">
+
+            <div class="dashboard-heading">
+
+                <h2 class="dashboard-section-title">
+                    Explore Your Space
+                </h2>
+
+                <p>
+                    Find a little space for yourself.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-grid">
+
+
+                <!-- MY JOURNAL -->
+                <div class="dashboard-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=85"
+                        alt="Journal and writing"
+                        class="dashboard-card-image"
+                    >
+
+                    <div class="dashboard-icon">📖</div>
+
+                    <h3>My Journal</h3>
+
+                    <p>
+                        Write down your thoughts, feelings
+                        and experiences.
+                    </p>
+
+                    <a href="#" class="dashboard-link">
+                        Open Journal →
+                    </a>
+
+                </div>
+
+
+
+                <!-- SEEK SUPPORT -->
+                <div class="dashboard-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85"
+                        alt="People sharing a moment together"
+                        class="dashboard-card-image"
+                    >
+
+                    <div class="dashboard-icon">🤝</div>
+
+                    <h3>Seek Support</h3>
+
+                    <p>
+                        Explore ways to reach out
+                        when you need someone.
+                    </p>
+
+                    <a href="#" class="dashboard-link">
+                        Get Support →
+                    </a>
+
+                </div>
+
+
+
+                <!-- CARE CORNER -->
+                <div class="dashboard-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85"
+                        alt="Peaceful self care moment"
+                        class="dashboard-card-image"
+                    >
+
+                    <div class="dashboard-icon">🌿</div>
+
+                    <h3>Care Corner</h3>
+
+                    <p>
+                        Discover simple self-care
+                        activities and wellness tips.
+                    </p>
+
+                    <a href="index.html#care" class="dashboard-link">
+                        Explore →
+                    </a>
+
+                </div>
+
+
+
+                <!-- COMMUNITY -->
+                <div class="dashboard-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85"
+                        alt="Friends spending time together"
+                        class="dashboard-card-image"
+                    >
+
+                    <div class="dashboard-icon">💙</div>
+
+                    <h3>Community</h3>
+
+                    <p>
+                        A space to share experiences
+                        and feel connected.
+                    </p>
+
+                    <a href="#" class="dashboard-link">
+                        Visit Community →
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CALM MOMENT -->
+        <section class="calm-section" id="calm">
+
+            <div class="calm-content">
+
+                <p class="calm-small-heading">
+                    A MOMENT FOR YOURSELF
+                </p>
+
+                <h2>Pause. Breathe. Relax.</h2>
+
+                <p>
+                    Give yourself permission to slow down.
+                    You don't have to figure everything out today.
+                    Just take one moment at a time.
+                </p>
+
+                <p class="calm-quote">
+                    "Peace begins with a single breath."
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- DAILY REMINDER -->
+        <section class="dashboard-reminder">
+
+            <h2>A Gentle Reminder 💙</h2>
+
+            <p>
+                You don't have to have everything figured out today.
+            </p>
+
+            <p>
+                Give yourself the same kindness you give to others.
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 SOLACE | A Safe Space to Feel, Share & Heal.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -4,49 +4,87 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Login | SOLACE</title>
+
     <link rel="stylesheet" href="style.css">
+
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
+
 <body class="auth-page">
 
     <div class="auth-container">
 
+        <!-- Left Side -->
+
         <div class="auth-left">
+
             <h1>SOLACE</h1>
+
             <h2>Welcome Back!</h2>
+
             <p>
-                Your feelings matter. Continue your journey
-                towards emotional well-being.
+                It's good to have you here again.
+                Continue your journey towards emotional well-being.
+                Remember, every small step matters.
             </p>
+
         </div>
 
+
+        <!-- Right Side -->
+
         <div class="auth-right">
-            <h2>Login</h2>
-            <p class="auth-subtitle">Welcome back to SOLACE</p>
+
+            <h2>Welcome Back</h2>
+
+            <p class="auth-subtitle">
+                Login to continue your SOLACE journey.
+            </p>
 
             <form id="loginForm">
 
                 <label for="loginEmail">Email Address</label>
-                <input type="email" id="loginEmail" placeholder="Enter your email" required>
+
+                <input
+                    type="email"
+                    id="loginEmail"
+                    placeholder="Enter your email"
+                    required
+                >
 
                 <label for="loginPassword">Password</label>
-                <input type="password" id="loginPassword" placeholder="Enter your password" required>
 
-                <button type="submit" class="auth-btn">Login</button>
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit" class="auth-btn">
+                    Login
+                </button>
 
             </form>
 
+
             <p class="auth-switch">
                 Don't have an account?
-                <a href="register.html">Register</a>
+                <a href="register.html">Create Account</a>
             </p>
 
-            <a href="index.html" class="back-home">← Back to Home</a>
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
         </div>
 
     </div>
 
+
     <script src="script.js"></script>
+
 </body>
 </html>
