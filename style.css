@@ -414,3 +414,141 @@ footer p {
         padding: 30px;
     }
 }
+
+/* Fix Login and Registration Layout */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #F4EFF8, #E8EFE9);
+}
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 900px;
+    max-width: 100%;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(80, 60, 100, 0.15);
+}
+
+.auth-left {
+    background: linear-gradient(145deg, #9279B7, #766092);
+    color: white;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-left h1 {
+    font-size: 38px;
+    margin-bottom: 65px;
+}
+
+.auth-left h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.auth-left p {
+    line-height: 1.8;
+    color: #F0EAF6;
+}
+
+.auth-right {
+    padding: 50px 45px;
+}
+
+.auth-right h2 {
+    font-size: 28px;
+    color: #514563;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    color: #888;
+    margin-bottom: 30px;
+}
+
+.auth-right form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-right label {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.auth-right input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #DDD4E6;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-right input:focus {
+    border-color: #9279B7;
+    box-shadow: 0 0 5px rgba(146, 121, 183, 0.2);
+}
+
+.auth-btn {
+    width: 100%;
+    background: #9279B7;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.auth-btn:hover {
+    background: #79609E;
+}
+
+.auth-switch {
+    font-size: 13px;
+    margin-top: 22px;
+    color: #777;
+}
+
+.auth-switch a,
+.back-home {
+    color: #9279B7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-left {
+        padding: 30px;
+    }
+
+    .auth-left h1 {
+        margin-bottom: 25px;
+    }
+
+    .auth-right {
+        padding: 30px;
+    }
+}
