@@ -4,137 +4,105 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOLACE | Mental Wellness</title>
-
+    <title>SOLACE | Mental Health Support</title>
     <link rel="stylesheet" href="style.css">
-
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
 
-    <!-- Navigation Bar -->
     <header>
         <nav class="navbar">
-            <div class="logo">SOLACE<span>.</span></div>
+            <a href="index.html" class="logo">SOLACE</a>
 
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#care">Care Corner</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#care">Care Corner</a>
+            </div>
 
-            <a href="#" class="login-btn">Get Started</a>
+            <div class="nav-buttons">
+                <a href="login.html" class="login-btn" id="loginLink">Login</a>
+                <a href="register.html" class="register-btn" id="registerLink">Get Started</a>
+                <button id="logoutBtn" class="logout-btn" style="display:none;">Logout</button>
+            </div>
         </nav>
     </header>
 
-    <!-- Hero Section -->
     <section class="hero" id="home">
-
         <div class="hero-content">
-            <p class="tagline">YOUR WELLBEING MATTERS</p>
-
-            <h1>You don't have to
-                <span>face it alone.</span>
-            </h1>
-
-            <p class="hero-text">
-                A safe space to express your feelings,
-                find support and take care of your
-                mental wellbeing.
+            <p class="welcome-text">WELCOME TO SOLACE</p>
+            <h1>A Safe Space to <span>Feel, Share & Heal.</span></h1>
+            <p>
+                Your emotions matter. Take a moment for yourself,
+                share your feelings and discover support for your
+                emotional well-being.
             </p>
-
-            <a href="#services" class="primary-btn">
-                Explore Support
-            </a>
-
-            <a href="#about" class="secondary-btn">
-                Learn More
-            </a>
+            <a href="register.html" class="main-btn" id="heroBtn">Get Started</a>
+            <p id="welcomeUser" class="welcome-user"></p>
         </div>
-
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700"
-            alt="Peaceful nature landscape">
-        </div>
-
     </section>
 
-    <!-- About Section -->
-    <section class="about" id="about">
-
-        <p class="section-label">ABOUT SOLACE</p>
-
-        <h2>A little comfort can make
-            <span>a big difference.</span>
-        </h2>
-
+    <section class="about section" id="about">
+        <h2>About SOLACE</h2>
         <p>
-            Solace is a supportive space designed to help
-            people share their experiences, understand
-            their emotions and find the support they need.
+            SOLACE is a supportive digital space designed to encourage
+            emotional well-being. It helps people explore their feelings,
+            discover self-care resources and learn about available support.
         </p>
-
     </section>
 
-    <!-- Services Section -->
-    <section class="services" id="services">
-
-        <p class="section-label">WHAT WE OFFER</p>
-
-        <h2>How can we support you?</h2>
+    <section class="services section" id="services">
+        <h2>How Can We Support You?</h2>
 
         <div class="service-container">
 
             <div class="service-card">
                 <div class="service-icon">💜</div>
                 <h3>Share Your Feelings</h3>
-                <p>Express your thoughts in a safe and supportive environment.</p>
-                <a href="#">Explore →</a>
+                <p>Express your thoughts and emotions in a welcoming space.</p>
+                <a href="register.html">Explore More</a>
             </div>
 
             <div class="service-card">
-                <div class="service-icon">🌱</div>
+                <div class="service-icon">🤝</div>
                 <h3>Seek Support</h3>
-                <p>Discover counselling and helpful support resources.</p>
-                <a href="#">Explore →</a>
+                <p>Learn about counselling and mental health support resources.</p>
+                <a href="register.html">Explore More</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌿</div>
+                <h3>Care Corner</h3>
+                <p>Discover mindfulness, relaxation and self-care activities.</p>
+                <a href="#care">Explore More</a>
             </div>
 
             <div class="service-card">
                 <div class="service-icon">🌸</div>
-                <h3>Care Corner</h3>
-                <p>Explore self-care tips, meditation and wellbeing guides.</p>
-                <a href="#">Explore →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">🤍</div>
                 <h3>Community</h3>
-                <p>Connect with a positive and understanding community.</p>
-                <a href="#">Explore →</a>
+                <p>Discover the importance of connection and understanding.</p>
+                <a href="register.html">Explore More</a>
             </div>
 
         </div>
-
     </section>
 
-    <!-- Care Section -->
-    <section class="care" id="care">
-        <h2>Take a moment for yourself.</h2>
-        <p>You deserve kindness, patience and care.</p>
-        <a href="#services" class="primary-btn">Discover More</a>
+    <section class="care-section section" id="care">
+        <h2>Take a Moment for Yourself</h2>
+        <p>
+            Breathe deeply. Slow down. Remember that taking care of yourself
+            is important.
+        </p>
+        <a href="register.html" class="main-btn">Start Your Journey</a>
     </section>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <h2>SOLACE.</h2>
+    <footer>
+        <h2>SOLACE</h2>
         <p>A Safe Space to Feel, Share & Heal.</p>
         <p>© 2026 SOLACE. All Rights Reserved.</p>
     </footer>
 
     <script src="script.js"></script>
-
 </body>
 </html>

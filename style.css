@@ -3,47 +3,43 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
-}
-
-html {
-    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #FAF8FC;
+    font-family: 'Poppins', sans-serif;
+    background: #FAF8FC;
     color: #393344;
 }
 
 /* Navigation */
 
+header {
+    background: white;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
 .navbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
-    background: white;
+    justify-content: space-between;
+    padding: 18px 7%;
 }
 
 .logo {
     font-size: 27px;
     font-weight: 700;
     color: #9279B7;
-}
-
-.logo span {
-    color: #C9A9DC;
+    text-decoration: none;
 }
 
 .nav-links {
     display: flex;
-    list-style: none;
-    gap: 30px;
+    gap: 25px;
 }
 
 .nav-links a {
     text-decoration: none;
-    color: #514A5D;
+    color: #51485C;
     font-size: 14px;
 }
 
@@ -51,237 +47,370 @@ body {
     color: #9279B7;
 }
 
-.login-btn {
-    background: #9279B7;
-    color: white;
-    padding: 11px 22px;
-    border-radius: 25px;
-    text-decoration: none;
-}
-
-/* Hero */
-
-.hero {
+.nav-buttons {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 75px 8%;
-    gap: 45px;
+    gap: 12px;
+}
+
+.login-btn,
+.register-btn,
+.logout-btn {
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.login-btn {
+    color: #9279B7;
+    border: 1px solid #9279B7;
+}
+
+.register-btn,
+.logout-btn {
+    background: #9279B7;
+    color: white;
+    border: none;
+}
+
+.logout-btn:hover,
+.register-btn:hover {
+    background: #79609E;
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: linear-gradient(120deg, #F2EAF8, #E5EDE6);
 }
 
 .hero-content {
-    flex: 1;
+    max-width: 650px;
 }
 
-.tagline, .section-label {
+.welcome-text {
     color: #9279B7;
+    letter-spacing: 3px;
     font-size: 13px;
     font-weight: 600;
-    letter-spacing: 2px;
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
 .hero h1 {
-    font-size: 50px;
+    font-size: 45px;
     line-height: 1.3;
     margin-bottom: 20px;
 }
 
 .hero h1 span {
     color: #9279B7;
-    display: block;
 }
 
-.hero-text {
-    color: #777080;
-    line-height: 1.9;
-    margin-bottom: 30px;
-    max-width: 450px;
+.hero-content > p:not(.welcome-text):not(.welcome-user) {
+    color: #6F6877;
+    line-height: 1.8;
+    margin-bottom: 25px;
 }
 
-.primary-btn {
+.main-btn {
     display: inline-block;
     background: #9279B7;
     color: white;
-    padding: 13px 25px;
+    padding: 13px 28px;
     border-radius: 30px;
     text-decoration: none;
-    margin-right: 10px;
+    font-size: 14px;
 }
 
-.primary-btn:hover, .login-btn:hover {
+.main-btn:hover {
     background: #79609E;
 }
 
-.secondary-btn {
-    color: #9279B7;
-    text-decoration: none;
+.welcome-user {
+    color: #79609E;
     font-weight: 500;
+    margin-top: 15px;
 }
 
-.hero-image {
-    flex: 1;
-}
+/* Common Sections */
 
-.hero-image img {
-    width: 100%;
-    height: 370px;
-    object-fit: cover;
-    border-radius: 25px;
-}
-
-/* About */
-
-.about {
+.section {
+    padding: 70px 8%;
     text-align: center;
-    padding: 80px 15%;
-    background: white;
 }
 
-.about h2, .services h2 {
-    font-size: 32px;
+.section h2 {
+    font-size: 30px;
+    color: #514563;
     margin-bottom: 20px;
 }
 
-.about h2 span {
-    color: #9279B7;
-}
-
-.about p:last-child {
-    color: #777080;
+.about p,
+.care-section p {
+    max-width: 750px;
+    margin: auto;
+    color: #77717E;
     line-height: 1.9;
 }
 
 /* Services */
 
 .services {
-    text-align: center;
-    padding: 80px 8%;
+    background: #F4EFF8;
 }
 
 .service-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 22px;
-    margin-top: 40px;
+    margin-top: 35px;
 }
 
 .service-card {
     background: white;
     padding: 30px 20px;
     border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(100, 80, 120, 0.06);
+    box-shadow: 0 5px 20px rgba(100,80,120,0.08);
     transition: 0.3s;
 }
 
 .service-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-7px);
 }
 
 .service-icon {
-    font-size: 38px;
+    font-size: 35px;
     margin-bottom: 15px;
 }
 
 .service-card h3 {
+    color: #66547E;
     font-size: 17px;
     margin-bottom: 12px;
 }
 
 .service-card p {
-    color: #777080;
+    color: #77717E;
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.7;
     margin-bottom: 18px;
 }
 
 .service-card a {
     color: #9279B7;
-    text-decoration: none;
+    font-size: 13px;
     font-weight: 600;
+    text-decoration: none;
 }
 
-/* Care */
+/* Care Section */
 
-.care {
-    text-align: center;
-    padding: 75px 20px;
-    background: #EDE6F4;
+.care-section {
+    background: #E8EFE9;
 }
 
-.care h2 {
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.care p {
-    margin-bottom: 25px;
-    color: #777080;
+.care-section .main-btn {
+    margin-top: 25px;
 }
 
 /* Footer */
 
 footer {
-    background: #393344;
+    background: #514563;
     color: white;
     text-align: center;
-    padding: 40px 20px;
+    padding: 35px 15px;
 }
 
 footer h2 {
-    color: #C9A9DC;
     margin-bottom: 10px;
 }
 
 footer p {
     font-size: 13px;
-    margin: 8px;
+    color: #E6DFED;
+    margin-top: 8px;
 }
 
-/* Responsive */
+/* Login and Registration */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    background: #F4EFF8;
+}
+
+.auth-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 900px;
+    max-width: 100%;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(100,80,120,0.12);
+}
+
+.auth-left {
+    background: #9279B7;
+    color: white;
+    padding: 65px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-left h1 {
+    font-size: 35px;
+    margin-bottom: 80px;
+}
+
+.auth-left h1 span {
+    color: #E8DFF0;
+}
+
+.auth-left h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.auth-left p {
+    line-height: 1.8;
+    color: #F0EAF6;
+}
+
+.auth-right {
+    padding: 50px 40px;
+}
+
+.auth-right h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.auth-right form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-right label {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 7px;
+}
+
+.auth-right input {
+    padding: 13px;
+    border: 1px solid #DDD4E6;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    outline: none;
+    font-size: 13px;
+}
+
+.auth-right input:focus {
+    border-color: #9279B7;
+}
+
+.auth-btn {
+    background: #9279B7;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.auth-btn:hover {
+    background: #79609E;
+}
+
+.auth-switch {
+    font-size: 13px;
+    margin-top: 22px;
+    color: #777;
+}
+
+.auth-switch a,
+.back-home {
+    color: #9279B7;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* Responsive Design */
 
 @media (max-width: 900px) {
     .service-container {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .hero h1 {
-        font-size: 38px;
+    .nav-links {
+        gap: 12px;
     }
 }
 
 @media (max-width: 650px) {
     .navbar {
-        flex-direction: column;
-        gap: 18px;
-    }
-
-    .nav-links {
         flex-wrap: wrap;
-        justify-content: center;
         gap: 15px;
     }
 
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 50px 7%;
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 
-    .hero-text {
-        margin-left: auto;
-        margin-right: auto;
+    .nav-buttons {
+        width: 100%;
+        justify-content: center;
     }
 
-    .hero-image img {
-        height: 250px;
+    .hero h1 {
+        font-size: 32px;
     }
 
     .service-container {
         grid-template-columns: 1fr;
     }
 
-    .about h2, .services h2 {
-        font-size: 25px;
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-left {
+        padding: 30px;
+    }
+
+    .auth-left h1 {
+        margin-bottom: 25px;
+    }
+
+    .auth-right {
+        padding: 30px;
     }
 }
